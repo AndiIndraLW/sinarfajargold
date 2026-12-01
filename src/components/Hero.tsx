@@ -696,7 +696,7 @@ export function Hero() {
         {/* Hero Jewelry Showcase */}
         <main
           ref={mainRef}
-          className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 items-center justify-center px-4 pt-1 pb-6 sm:px-10 sm:py-8 lg:px-14"
+          className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 items-center justify-center px-4 pt-1 pb-10 sm:px-10 sm:py-8 lg:px-14"
         >
           {/* SVG Filters for Organic, Irregular, Powdery/Dirty Shadow Clouds */}
           <svg
@@ -886,10 +886,10 @@ export function Hero() {
             Sinar Fajar Gold Fine Jewelry Collection
           </h1>
 
-          {/* 3-Piece Stage: 1-screen pyramid on mobile, 3-column showcase on sm+ */}
+          {/* 3-Piece Stage: centered vertical stack on mobile (red top, green middle, white bottom), 3-column inline row on sm+ */}
           <div
             ref={stageRef}
-            className="hero-parallax relative grid w-full grid-cols-2 items-center justify-items-center gap-x-3 gap-y-2 sm:grid-cols-3 sm:gap-6 lg:gap-10"
+            className="hero-parallax relative grid w-full grid-cols-1 items-center justify-items-center gap-y-1 sm:grid-cols-3 sm:gap-6 lg:gap-10"
           >
             {JEWELRY_PRODUCTS.map((product) => {
               const isSelected = selectedId === product.id;

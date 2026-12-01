@@ -42,7 +42,7 @@ export type JewelryProduct = {
   floatClass: string;
   revealClass: string;
   imageWidthClass: string;
-  /** Desktop grid placement & mobile 1-screen pyramid placement */
+  /** Desktop & mobile 3-column grid placement */
   wrapperClass: string;
   /** Subtle vertical stagger in showcase mode (cleared when selected) */
   restingOffsetClass: string;
@@ -105,7 +105,7 @@ export const JEWELRY_PRODUCTS: JewelryProduct[] = [
     alt: "Ruby and diamond halo drop earrings",
     width: 2000,
     height: 2000,
-    sizes: "(max-width: 640px) 42vw, 30vw",
+    sizes: "(max-width: 640px) 58vw, 30vw",
     auraClass: "gem-aura-red",
     cursorShadowClass: "gem-cursor-red",
     shadowClass: "jewelry-shadow-red",
@@ -113,10 +113,10 @@ export const JEWELRY_PRODUCTS: JewelryProduct[] = [
     revealClass: "hero-reveal",
     imageWidthClass: "w-[92%]",
     wrapperClass:
-      "order-2 flex w-full max-w-[min(42vw,24dvh,175px)] items-center justify-center sm:order-1 sm:max-w-[340px]",
-    restingOffsetClass: "sm:translate-y-5",
-    exitDrift: { x: -72, y: 24 },
-    focusScale: { desktop: 1.24, mobile: 1.28 },
+      "flex w-full max-w-[min(58vw,25dvh,230px)] items-center justify-center sm:max-w-[340px]",
+    restingOffsetClass: "",
+    exitDrift: { x: -72, y: -24 },
+    focusScale: { desktop: 1.24, mobile: 1.2 },
     gallery: DEFAULT_EDITORIAL_GALLERY,
     copy: {
       en: {
@@ -164,7 +164,7 @@ export const JEWELRY_PRODUCTS: JewelryProduct[] = [
     alt: "Emerald and diamond halo pendant necklace",
     width: 2200,
     height: 2200,
-    sizes: "(max-width: 640px) 48vw, 34vw",
+    sizes: "(max-width: 640px) 60vw, 34vw",
     auraClass: "gem-aura-green",
     cursorShadowClass: "gem-cursor-green",
     shadowClass: "jewelry-shadow-green",
@@ -172,10 +172,10 @@ export const JEWELRY_PRODUCTS: JewelryProduct[] = [
     revealClass: "hero-reveal hero-reveal-delay-1",
     imageWidthClass: "w-[96%]",
     wrapperClass:
-      "order-1 col-span-2 flex w-full max-w-[min(46vw,28dvh,200px)] items-center justify-center sm:order-2 sm:col-span-1 sm:max-w-[380px]",
-    restingOffsetClass: "sm:-translate-y-5",
+      "flex w-full max-w-[min(60vw,26dvh,240px)] items-center justify-center sm:max-w-[380px]",
+    restingOffsetClass: "",
     exitDrift: { x: 0, y: -64 },
-    focusScale: { desktop: 1.18, mobile: 1.16 },
+    focusScale: { desktop: 1.18, mobile: 1.12 },
     gallery: DEFAULT_EDITORIAL_GALLERY,
     copy: {
       en: {
@@ -223,18 +223,18 @@ export const JEWELRY_PRODUCTS: JewelryProduct[] = [
     alt: "Diamond solitaire pavé ring",
     width: 713,
     height: 580,
-    sizes: "(max-width: 640px) 38vw, 24vw",
+    sizes: "(max-width: 640px) 56vw, 24vw",
     auraClass: "gem-aura-white",
     cursorShadowClass: "gem-cursor-white",
     shadowClass: "jewelry-shadow-white",
     floatClass: "jewelry-float-delayed",
     revealClass: "hero-reveal hero-reveal-delay-2",
-    imageWidthClass: "w-[66%]",
+    imageWidthClass: "w-[74%] sm:w-[66%]",
     wrapperClass:
-      "order-3 flex w-full max-w-[min(42vw,24dvh,175px)] items-center justify-center sm:order-3 sm:max-w-[340px]",
-    restingOffsetClass: "sm:translate-y-5",
+      "flex w-full max-w-[min(58vw,25dvh,230px)] items-center justify-center sm:max-w-[340px]",
+    restingOffsetClass: "",
     exitDrift: { x: 72, y: 24 },
-    focusScale: { desktop: 1.32, mobile: 1.32 },
+    focusScale: { desktop: 1.32, mobile: 1.26 },
     gallery: DEFAULT_EDITORIAL_GALLERY,
     copy: {
       en: {
