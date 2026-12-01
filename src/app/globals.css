@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --silk-ivory: #f8f5ef;
+  --silk-warm: #f2ebe0;
+  --obsidian: #151311;
+  --charcoal: #38322c;
+  --gold: #9a7438;
+  --gold-deep: #7a5926;
+  --hairline: rgba(21, 19, 17, 0.12);
+  --in-oklab: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
+@theme inline {
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--silk-ivory);
+  color: var(--obsidian);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Visually hidden utility that reveals on focus (for skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* High-contrast accessible focus ring */
+:where(a:any-link, button):focus-visible {
+  outline: 2px solid var(--gold-deep);
+  outline-offset: 3px;
+}
+
+/* Warm champagne-silk atmospheric veil over the silver silk video */
+.hero-silk-veil {
+  background:
+    radial-gradient(
+      ellipse 78% 68% at 50% 46% var(--in-oklab),
+      rgba(250, 247, 241, 0.62) 0%,
+      rgba(246, 240, 231, 0.42) 56%,
+      rgba(236, 227, 213, 0.56) 100%
+    ),
+    linear-gradient(
+      to bottom var(--in-oklab),
+      rgba(249, 246, 240, 0.58) 0%,
+      rgba(248, 244, 237, 0.24) 36%,
+      rgba(248, 244, 237, 0.26) 68%,
+      rgba(245, 239, 229, 0.72) 100%
+    );
+}
+
+/* Warm champagne tint to harmonize cool silver silk with fine gold */
+.hero-champagne-tint {
+  background-color: #f3e8d6;
+  mix-blend-mode: multiply;
+  opacity: 0.28;
+}
+
+/* Subtle editorial entrance motion */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-reveal {
+  animation: heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-reveal-delay-1 {
+  animation-delay: 120ms;
+}
+
+.hero-reveal-delay-2 {
+  animation-delay: 240ms;
+}
+
+.hero-reveal-delay-3 {
+  animation-delay: 360ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal,
+  .hero-reveal-delay-1,
+  .hero-reveal-delay-2,
+  .hero-reveal-delay-3 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
