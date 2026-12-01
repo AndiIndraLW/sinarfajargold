@@ -30,7 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
-      <body className="antialiased selection:bg-[#9a7438]/20 selection:text-[#151311]">
+      <body className="antialiased selection:bg-[#E8C3B2]/60 selection:text-[#A61519]">
         {children}
       </body>
     </html>

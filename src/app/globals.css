@@ -1,13 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --silk-ivory: #f8f5ef;
-  --silk-warm: #f2ebe0;
-  --obsidian: #151311;
-  --charcoal: #38322c;
-  --gold: #9a7438;
-  --gold-deep: #7a5926;
-  --hairline: rgba(21, 19, 17, 0.12);
+  --burgundy: #A61519;
+  --crimson: #BC2527;
+  --ivory: #F9EDE6;
+  --champagne: #F1E0D4;
+  --rose-gold: #E8C3B2;
+  --ink: #2A1112;
   --in-oklab: ;
 }
 
@@ -26,8 +25,8 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--silk-ivory);
-  color: var(--obsidian);
+  background-color: var(--ivory);
+  color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -48,33 +47,37 @@ body {
 
 /* High-contrast accessible focus ring */
 :where(a:any-link, button):focus-visible {
-  outline: 2px solid var(--gold-deep);
+  outline: 2px solid var(--burgundy);
   outline-offset: 3px;
 }
 
-/* Warm champagne-silk atmospheric veil over the silver silk video */
+/* Warm Ivory & Champagne Beige atmospheric veil over the flowing silk video */
 .hero-silk-veil {
   background:
     radial-gradient(
       ellipse 78% 68% at 50% 46% var(--in-oklab),
-      rgba(250, 247, 241, 0.62) 0%,
-      rgba(246, 240, 231, 0.42) 56%,
-      rgba(236, 227, 213, 0.56) 100%
+      rgba(249, 237, 230, 0.66) 0%,
+      rgba(241, 224, 212, 0.44) 56%,
+      rgba(232, 195, 178, 0.48) 100%
     ),
     linear-gradient(
       to bottom var(--in-oklab),
-      rgba(249, 246, 240, 0.58) 0%,
-      rgba(248, 244, 237, 0.24) 36%,
-      rgba(248, 244, 237, 0.26) 68%,
-      rgba(245, 239, 229, 0.72) 100%
+      rgba(249, 237, 230, 0.56) 0%,
+      rgba(241, 224, 212, 0.24) 40%,
+      rgba(241, 224, 212, 0.28) 70%,
+      rgba(241, 224, 212, 0.64) 100%
     );
 }
 
-/* Warm champagne tint to harmonize cool silver silk with fine gold */
+/* Champagne Beige & Rose Gold tint to harmonize silk folds with the brand */
 .hero-champagne-tint {
-  background-color: #f3e8d6;
+  background: linear-gradient(
+    135deg var(--in-oklab),
+    #F1E0D4 0%,
+    #E8C3B2 100%
+  );
   mix-blend-mode: multiply;
-  opacity: 0.28;
+  opacity: 0.32;
 }
 
 /* Subtle editorial entrance motion */
@@ -105,13 +108,319 @@ body {
   animation-delay: 360ms;
 }
 
+@keyframes jewelryFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.jewelry-float {
+  animation: jewelryFloat 6.5s ease-in-out infinite;
+}
+
+.jewelry-float-slow {
+  animation: jewelryFloat 7.5s ease-in-out 0.8s infinite;
+}
+
+.jewelry-float-delayed {
+  animation: jewelryFloat 6.8s ease-in-out 1.6s infinite;
+}
+
+/* Unified hero canvas (background video + jewelry) zoom toward hovered cursor */
+.hero-canvas {
+  transform-origin: 50% 50%;
+  transform: translate3d(var(--zx, 0px), var(--zy, 0px), 0)
+    scale(var(--zscale, 1));
+  transition: transform 1.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+.jewelry-shadow {
+  filter: drop-shadow(0 24px 28px rgba(42, 17, 18, 0.14))
+    drop-shadow(0 6px 12px rgba(42, 17, 18, 0.06));
+  transition: filter 1.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: filter;
+}
+
+.group:hover .jewelry-shadow-red {
+  filter: drop-shadow(
+      calc(var(--mx, 0) * -16px) calc(var(--my, 0) * -16px + 20px) 28px
+        rgba(166, 21, 25, 0.58)
+    )
+    drop-shadow(0 0 22px rgba(188, 37, 39, 0.42));
+}
+
+.group:hover .jewelry-shadow-green {
+  filter: drop-shadow(
+      calc(var(--mx, 0) * -16px) calc(var(--my, 0) * -16px + 20px) 28px
+        rgba(14, 118, 60, 0.58)
+    )
+    drop-shadow(0 0 24px rgba(38, 170, 94, 0.44));
+}
+
+.group:hover .jewelry-shadow-white {
+  filter: drop-shadow(
+      calc(var(--mx, 0) * -14px) calc(var(--my, 0) * -14px + 14px) 24px
+        rgba(255, 255, 255, 1)
+    )
+    drop-shadow(0 0 32px rgba(255, 255, 255, 0.98))
+    drop-shadow(
+      calc(var(--mx, 0) * -18px) calc(var(--my, 0) * -18px + 24px) 34px
+        rgba(162, 174, 192, 0.46)
+    );
+}
+
+/* Bold, irregular, dirty/powdery gemstone shadow cloud with feathered edges */
+.gem-aura {
+  pointer-events: none;
+  position: absolute;
+  inset: -28%;
+  z-index: -1;
+  opacity: 0;
+  mask-image: radial-gradient(
+    ellipse 64% 64% at 50% 50%,
+    black 28%,
+    rgba(0, 0, 0, 0.7) 52%,
+    rgba(0, 0, 0, 0.22) 72%,
+    transparent 92%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 64% 64% at 50% 50%,
+    black 28%,
+    rgba(0, 0, 0, 0.7) 52%,
+    rgba(0, 0, 0, 0.22) 72%,
+    transparent 92%
+  );
+  transform: translate3d(
+      calc(var(--mx, 0) * -26px),
+      calc(var(--my, 0) * -26px),
+      0
+    )
+    rotate(calc(var(--mx, 0) * 10deg))
+    scale(0.76);
+  transition:
+    opacity 2s cubic-bezier(0.25, 0.8, 0.35, 1),
+    transform 1.3s cubic-bezier(0.25, 0.8, 0.35, 1);
+  will-change: transform, opacity;
+}
+
+.group:hover .gem-aura {
+  opacity: 1;
+  transform: translate3d(
+      calc(var(--mx, 0) * -26px),
+      calc(var(--my, 0) * -26px),
+      0
+    )
+    rotate(calc(var(--mx, 0) * 10deg))
+    scale(calc(1.06 + var(--mdist, 0) * 0.08));
+}
+
+/* 2nd shadow: bolder, dirtier irregular shadow anchored to center, leaning toward cursor */
+.gem-cursor-shadow {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 78%;
+  height: 78%;
+  z-index: -1;
+  opacity: 0;
+  filter: url(#gem-cursor-dirty);
+  mask-image: radial-gradient(
+    ellipse 58% 58% at 50% 50%,
+    black 22%,
+    rgba(0, 0, 0, 0.76) 48%,
+    rgba(0, 0, 0, 0.24) 72%,
+    transparent 94%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 58% 58% at 50% 50%,
+    black 22%,
+    rgba(0, 0, 0, 0.76) 48%,
+    rgba(0, 0, 0, 0.24) 72%,
+    transparent 94%
+  );
+  transform: translate3d(
+      calc(-50% + var(--mx, 0) * 34px),
+      calc(-50% + var(--my, 0) * 34px),
+      0
+    )
+    rotate(calc(var(--mx, 0) * -8deg))
+    scale(0.65);
+  transition:
+    opacity 1.9s cubic-bezier(0.25, 0.8, 0.35, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.group:hover .gem-cursor-shadow {
+  opacity: 1;
+  transform: translate3d(
+      calc(-50% + var(--mx, 0) * 34px),
+      calc(-50% + var(--my, 0) * 34px),
+      0
+    )
+    rotate(calc(var(--mx, 0) * -8deg))
+    scale(calc(1 + var(--mdist, 0) * 0.14));
+}
+
+.gem-aura-red {
+  filter: url(#gem-dirty-red);
+  background:
+    radial-gradient(
+      ellipse 46% 52% at 44% 48% var(--in-oklab),
+      rgba(166, 21, 25, 0.88) 0%,
+      rgba(188, 37, 39, 0.62) 40%,
+      rgba(166, 21, 25, 0.22) 66%,
+      transparent 88%
+    ),
+    radial-gradient(
+      ellipse 38% 32% at 64% 58% var(--in-oklab),
+      rgba(138, 14, 18, 0.66) 0%,
+      rgba(188, 37, 39, 0.24) 50%,
+      transparent 82%
+    ),
+    radial-gradient(
+      circle at 34% 36% var(--in-oklab),
+      rgba(205, 45, 48, 0.52) 0%,
+      transparent 52%
+    );
+}
+
+.gem-cursor-red {
+  background:
+    radial-gradient(
+      ellipse 52% 46% at 46% 48% var(--in-oklab),
+      rgba(142, 12, 16, 0.96) 0%,
+      rgba(166, 21, 25, 0.78) 38%,
+      rgba(188, 37, 39, 0.36) 66%,
+      transparent 90%
+    ),
+    radial-gradient(
+      circle at 60% 56% var(--in-oklab),
+      rgba(118, 10, 14, 0.75) 0%,
+      transparent 56%
+    );
+}
+
+.gem-aura-green {
+  filter: url(#gem-dirty-green);
+  background:
+    radial-gradient(
+      ellipse 48% 54% at 52% 52% var(--in-oklab),
+      rgba(14, 126, 64, 0.86) 0%,
+      rgba(34, 152, 84, 0.62) 42%,
+      rgba(22, 114, 62, 0.24) 68%,
+      transparent 88%
+    ),
+    radial-gradient(
+      ellipse 36% 42% at 38% 42% var(--in-oklab),
+      rgba(18, 102, 54, 0.64) 0%,
+      rgba(52, 176, 102, 0.24) 52%,
+      transparent 82%
+    ),
+    radial-gradient(
+      circle at 64% 62% var(--in-oklab),
+      rgba(68, 188, 118, 0.5) 0%,
+      transparent 52%
+    );
+}
+
+.gem-cursor-green {
+  background:
+    radial-gradient(
+      ellipse 52% 48% at 48% 52% var(--in-oklab),
+      rgba(9, 102, 48, 0.96) 0%,
+      rgba(18, 134, 68, 0.78) 40%,
+      rgba(42, 168, 94, 0.36) 68%,
+      transparent 90%
+    ),
+    radial-gradient(
+      circle at 62% 42% var(--in-oklab),
+      rgba(12, 86, 42, 0.75) 0%,
+      transparent 56%
+    );
+}
+
+.gem-aura-white {
+  filter: url(#gem-dirty-white);
+  background:
+    radial-gradient(
+      ellipse 52% 48% at 50% 50% var(--in-oklab),
+      rgba(255, 255, 255, 1) 0%,
+      rgba(255, 255, 255, 0.92) 40%,
+      rgba(246, 248, 252, 0.48) 66%,
+      transparent 88%
+    ),
+    radial-gradient(
+      ellipse 38% 36% at 62% 42% var(--in-oklab),
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(220, 228, 240, 0.38) 54%,
+      transparent 82%
+    ),
+    radial-gradient(
+      circle at 36% 60% var(--in-oklab),
+      rgba(255, 255, 255, 0.88) 0%,
+      transparent 54%
+    );
+}
+
+.gem-cursor-white {
+  background:
+    radial-gradient(
+      ellipse 56% 52% at 50% 50% var(--in-oklab),
+      rgba(255, 255, 255, 1) 0%,
+      rgba(255, 255, 255, 0.96) 42%,
+      rgba(225, 232, 242, 0.58) 68%,
+      transparent 92%
+    ),
+    radial-gradient(
+      circle at 40% 58% var(--in-oklab),
+      rgba(255, 255, 255, 0.98) 0%,
+      transparent 58%
+    );
+}
+
+/* Subtle inverse-cursor parallax for hero showcase content */
+.hero-parallax {
+  transform: translate3d(
+    calc(var(--hx, 0) * -18px),
+    calc(var(--hy, 0) * -14px),
+    0
+  );
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-reveal,
   .hero-reveal-delay-1,
   .hero-reveal-delay-2,
-  .hero-reveal-delay-3 {
+  .hero-reveal-delay-3,
+  .jewelry-float,
+  .jewelry-float-slow,
+  .jewelry-float-delayed {
     animation: none;
     opacity: 1;
     transform: none;
   }
+
+  .hero-parallax,
+  .hero-canvas {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .drawer-ease {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+.drawer-ease {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
