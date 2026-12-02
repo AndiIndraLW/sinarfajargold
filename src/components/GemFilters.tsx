@@ -1,0 +1,185 @@
+import { memo } from "react";
+
+export const GemFilters = memo(function GemFilters() {
+  return (
+    <svg className="pointer-events-none absolute h-0 w-0" aria-hidden="true">
+      <defs>
+        <filter
+          id="gem-dirty-red"
+          x="-28%"
+          y="-28%"
+          width="156%"
+          height="156%"
+          colorInterpolationFilters="sRGB"
+        >
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.017"
+            numOctaves="2"
+            seed="7"
+            result="warp"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="warp"
+            scale="74"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="distorted"
+          />
+          <feGaussianBlur
+            in="distorted"
+            stdDeviation="22"
+            result="softened"
+          />
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.62"
+            numOctaves="1"
+            seed="11"
+            result="grain"
+          />
+          <feColorMatrix
+            in="grain"
+            type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.36 0"
+            result="grainAlpha"
+          />
+          <feComposite in="softened" in2="grainAlpha" operator="out" />
+        </filter>
+
+        <filter
+          id="gem-dirty-green"
+          x="-28%"
+          y="-28%"
+          width="156%"
+          height="156%"
+          colorInterpolationFilters="sRGB"
+        >
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.015"
+            numOctaves="2"
+            seed="23"
+            result="warp"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="warp"
+            scale="78"
+            xChannelSelector="G"
+            yChannelSelector="B"
+            result="distorted"
+          />
+          <feGaussianBlur
+            in="distorted"
+            stdDeviation="22"
+            result="softened"
+          />
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.58"
+            numOctaves="1"
+            seed="29"
+            result="grain"
+          />
+          <feColorMatrix
+            in="grain"
+            type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.36 0"
+            result="grainAlpha"
+          />
+          <feComposite in="softened" in2="grainAlpha" operator="out" />
+        </filter>
+
+        <filter
+          id="gem-dirty-white"
+          x="-28%"
+          y="-28%"
+          width="156%"
+          height="156%"
+          colorInterpolationFilters="sRGB"
+        >
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.018"
+            numOctaves="2"
+            seed="47"
+            result="warp"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="warp"
+            scale="70"
+            xChannelSelector="R"
+            yChannelSelector="B"
+            result="distorted"
+          />
+          <feGaussianBlur
+            in="distorted"
+            stdDeviation="20"
+            result="softened"
+          />
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.55"
+            numOctaves="1"
+            seed="53"
+            result="grain"
+          />
+          <feColorMatrix
+            in="grain"
+            type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.28 0"
+            result="grainAlpha"
+          />
+          <feComposite in="softened" in2="grainAlpha" operator="out" />
+        </filter>
+
+        <filter
+          id="gem-cursor-dirty"
+          x="-32%"
+          y="-32%"
+          width="164%"
+          height="164%"
+          colorInterpolationFilters="sRGB"
+        >
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.022"
+            numOctaves="2"
+            seed="89"
+            result="warp"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="warp"
+            scale="86"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="distorted"
+          />
+          <feGaussianBlur
+            in="distorted"
+            stdDeviation="13"
+            result="softened"
+          />
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.45"
+            numOctaves="1"
+            seed="97"
+            result="grain"
+          />
+          <feColorMatrix
+            in="grain"
+            type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.52 0"
+            result="grainAlpha"
+          />
+          <feComposite in="softened" in2="grainAlpha" operator="out" />
+        </filter>
+      </defs>
+    </svg>
+  );
+});

@@ -136,13 +136,17 @@ body {
   transform: translate3d(var(--zx, 0px), var(--zy, 0px), 0)
     scale(var(--zscale, 1));
   transition: transform 1.6s cubic-bezier(0.22, 0.61, 0.36, 1);
-  will-change: transform;
+  contain: layout style;
 }
 
 .jewelry-shadow {
   filter: drop-shadow(0 24px 28px rgba(42, 17, 18, 0.14))
     drop-shadow(0 6px 12px rgba(42, 17, 18, 0.06));
   transition: filter 1.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.group:hover .jewelry-shadow,
+.is-selected .jewelry-shadow {
   will-change: filter;
 }
 
@@ -207,13 +211,14 @@ body {
     translate 1s cubic-bezier(0.25, 0.8, 0.35, 1),
     rotate 1s cubic-bezier(0.25, 0.8, 0.35, 1),
     visibility 0s linear 1.3s;
-  will-change: scale, translate, rotate;
+  contain: layout style;
 }
 
 .group:hover .gem-aura,
 .is-selected .gem-aura {
   scale: calc(1.06 + var(--mdist, 0) * 0.08);
   visibility: visible;
+  will-change: scale, translate, rotate;
   transition:
     scale 1.3s cubic-bezier(0.22, 1, 0.36, 1),
     translate 1s cubic-bezier(0.25, 0.8, 0.35, 1),
@@ -255,12 +260,13 @@ body {
     translate 0.55s cubic-bezier(0.22, 1, 0.36, 1),
     rotate 0.55s cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0s linear 1.05s;
-  will-change: scale, translate, rotate;
+  contain: layout style;
 }
 
 .group:hover .gem-cursor-shadow {
   scale: calc(1 + var(--mdist, 0) * 0.14);
   visibility: visible;
+  will-change: scale, translate, rotate;
   transition:
     scale 1.05s cubic-bezier(0.22, 1, 0.36, 1),
     translate 0.55s cubic-bezier(0.22, 1, 0.36, 1),
@@ -393,7 +399,6 @@ body {
     0
   );
   transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
 }
 
 /* Inverse-cursor parallax for hero background (softer/slower for depth separation) */
@@ -404,7 +409,7 @@ body {
     0
   );
   transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
+  contain: strict;
 }
 
 /* Smooth page-like product focus transition */
@@ -413,7 +418,11 @@ body {
     transform 0.92s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
     filter 0.62s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, opacity, filter;
+}
+
+.editorial-gallery-item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 34rem;
 }
 
 .detail-backdrop-veil {

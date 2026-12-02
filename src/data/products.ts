@@ -160,7 +160,7 @@ export const JEWELRY_PRODUCTS: JewelryProduct[] = [
   {
     id: "necklace",
     indexLabel: "02",
-    src: "/assets/necklace.png",
+    src: "/assets/necklace.webp",
     alt: "Emerald and diamond halo pendant necklace",
     width: 2200,
     height: 2200,
@@ -219,7 +219,7 @@ export const JEWELRY_PRODUCTS: JewelryProduct[] = [
   {
     id: "ring",
     indexLabel: "03",
-    src: "/assets/ring.png",
+    src: "/assets/ring.webp",
     alt: "Diamond solitaire pavé ring",
     width: 713,
     height: 580,
